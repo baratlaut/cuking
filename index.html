@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Hug for Pupu nyenyo ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #fff3f0;
+  font-family: 'Quicksand', sans-serif;
+  color: #986f70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.game {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+
+.label {
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 12px;
+  color: #c09292;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  font-weight: normal;
+  color: #b77e83;
+}
+
+.subtitle {
+  font-size: 12px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.scene {
+  position: relative;
+  height: 290px;
+  background: #f9e1dd;
+  border: 5px solid #fff;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px #d9aaaa33;
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 65px;
+  background: #edc9bd;
+}
+
+.sun {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #fff0c7;
+  box-shadow: 0 0 35px #fff0c7;
+}
+
+.cloud {
+  position: absolute;
+  top: 65px;
+  left: 35px;
+  font-size: 28px;
+  opacity: .65;
+}
+
+.flower {
+  position: absolute;
+  bottom: 45px;
+  font-size: 25px;
+  animation: sway 3s infinite alternate;
+}
+
+.f1 { left: 18px; }
+.f2 { right: 18px; }
+.f3 { left: 80px; font-size: 18px; }
+.f4 { right: 90px; font-size: 19px; }
+
+@keyframes sway {
+  to { transform: rotate(15deg); }
+}
+
+/* CAT CHARACTERS */
+
+.cats {
+  position: absolute;
+  bottom: 42px;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+}
+
+.cat {
+  position: relative;
+  width: 115px;
+  height: 145px;
+  transition: transform .6s cubic-bezier(.2,.8,.3,1);
+  z-index: 3;
+}
+
+.cat-body {
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  width: 80px;
+  height: 88px;
+  border-radius: 45% 45% 35% 35%;
+  background: var(--fur);
+  border: 3px solid var(--outline);
+}
+
+.cat-head {
+  position: absolute;
+  top: 5px;
+  left: 13px;
+  width: 90px;
+  height: 75px;
+  border-radius: 45% 45% 43% 43%;
+  background: var(--fur);
+  border: 3px solid var(--outline);
+  z-index: 2;
+}
+
+.ear {
+  position: absolute;
+  top: -13px;
+  width: 27px;
+  height: 33px;
+  background: var(--fur);
+  border: 3px solid var(--outline);
+  border-radius: 8px 8px 3px 3px;
+  transform: rotate(10deg);
+}
+
+.ear.left {
+  left: 7px;
+}
+
+.ear.right {
+  right: 7px;
+  transform: rotate(-10deg);
+}
+
+.ear::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: var(--inner);
+  border-radius: 5px;
+}
+
+.eye {
+  position: absolute;
+  top: 30px;
+  width: 7px;
+  height: 9px;
+  background: #55403f;
+  border-radius: 50%;
+}
+
+.eye.left { left: 24px; }
+.eye.right { right: 24px; }
+
+.nose {
+  position: absolute;
+  left: 50%;
+  top: 43px;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 6px;
+  background: #c67d84;
+  border-radius: 50%;
+}
+
+.mouth {
+  position: absolute;
+  left: 50%;
+  top: 49px;
+  transform: translateX(-50%);
+  color: #80575a;
+  font-size: 12px;
+}
+
+.blush {
+  position: absolute;
+  top: 43px;
+  width: 13px;
+  height: 7px;
+  background: #ed9fa2;
+  opacity: .65;
+  border-radius: 50%;
+}
+
+.blush.left { left: 12px; }
+.blush.right { right: 12px; }
+
+.tail {
+  position: absolute;
+  bottom: 25px;
+  right: -7px;
+  width: 34px;
+  height: 25px;
+  border: 8px solid var(--fur);
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 30px 0 0;
+  transform: rotate(-20deg);
+}
+
+.paws {
+  position: absolute;
+  bottom: -4px;
+  left: 27px;
+  width: 25px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--fur);
+  border: 2px solid var(--outline);
+  z-index: 4;
+  box-shadow: 32px 0 var(--fur);
+}
+
+.cat-one {
+  --fur: #f4c4a7;
+  --outline: #aa7869;
+  --inner: #e9a9a0;
+}
+
+.cat-two {
+  --fur: #77717e;
+  --outline: #55515d;
+  --inner: #d4a5b3;
+}
+
+/* HUG ANIMATION */
+
+.cat-one.hug {
+  transform: translateX(47px) rotate(5deg);
+}
+
+.cat-two.hug {
+  transform: translateX(-47px) rotate(-5deg);
+}
+
+.cat.hug .eye {
+  height: 2px;
+  top: 34px;
+  border-radius: 50%;
+}
+
+.cat.hug .tail {
+  animation: tailWag .3s infinite alternate;
+}
+
+@keyframes tailWag {
+  to { transform: rotate(25deg); }
+}
+
+.heart {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  font-size: 22px;
+  animation: heartUp 1.5s ease-out forwards;
+}
+
+@keyframes heartUp {
+  0% {
+    transform: translateY(0) scale(.5);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateY(-130px) scale(1.5) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* BUTTONS */
+
+.controls {
+  margin-top: 25px;
+}
+
+button {
+  background: #c68d91;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 15px #c68d9140;
+  transition: .3s;
+}
+
+button:hover {
+  background: #a96e78;
+  transform: translateY(-3px);
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.counter {
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.counter span {
+  font-weight: 700;
+  color: #bd7c85;
+}
+
+.message {
+  min-height: 55px;
+  margin-top: 18px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: #b77e83;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c09292;
+}
+
+@media(max-width:400px) {
+  .cat-one.hug { transform: translateX(35px); }
+  .cat-two.hug { transform: translateX(-35px); }
+  .cat { transform: scale(.9); }
+  h1 { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+  <div class="label">A LITTLE GAME FOR MY LOVE</div>
+
+  <h1>A Little Hug ♡</h1>
+
+  <p class="subtitle">
+    Two little cats, one big love.
+  </p>
+
+  <div class="scene">
+
+    <div class="sun"></div>
+    <div class="cloud">☁️</div>
+
+    <div class="flower f1">🌷</div>
+    <div class="flower f2">🌸</div>
+    <div class="flower f3">🌼</div>
+    <div class="flower f4">🌷</div>
+
+    <div class="cats">
+
+      <!-- CAT ONE -->
+      <div class="cat cat-one" id="catOne">
+
+        <div class="tail"></div>
+
+        <div class="cat-body"></div>
+
+        <div class="cat-head">
+
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+
+          <div class="nose"></div>
+          <div class="mouth">ᴗ</div>
+
+          <div class="blush left"></div>
+          <div class="blush right"></div>
+
+        </div>
+
+        <div class="paws"></div>
+
+      </div>
+
+      <!-- CAT TWO -->
+      <div class="cat cat-two" id="catTwo">
+
+        <div class="tail"></div>
+
+        <div class="cat-body"></div>
+
+        <div class="cat-head">
+
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+
+          <div class="nose"></div>
+          <div class="mouth">ᴗ</div>
+
+          <div class="blush left"></div>
+          <div class="blush right"></div>
+
+        </div>
+
+        <div class="paws"></div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="hugCats()">
+      TAP TO HUG ♡
+    </button>
+  </div>
+
+  <div class="counter">
+    Total hugs: <span id="count">0</span> 💗
+  </div>
+
+  <div class="message" id="message">
+    Give your little cat a hug!
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE · OUR LITTLE UNIVERSE
+  </div>
+
+</div>
+
+<script>
+let hugs = 0;
+
+const messages = [
+  "I wish I could hug you right now ♡",
+  "You're my favorite little human.",
+  "One hug is never enough! 💗",
+  "Stay close to me, okay?",
+  "Sending you a thousand kisses!",
+  "You make my little world brighter.",
+  "I choose you, always. ♡",
+  "Let's stay like this forever."
+];
+
+function hugCats() {
+
+  const catOne = document.getElementById("catOne");
+  const catTwo = document.getElementById("catTwo");
+
+  hugs++;
+
+  document.getElementById("count").innerText = hugs;
+
+  catOne.classList.add("hug");
+  catTwo.classList.add("hug");
+
+  document.getElementById("message").innerText =
+    messages[Math.floor(Math.random() * messages.length)];
+
+  createHearts();
+
+  setTimeout(() => {
+    catOne.classList.remove("hug");
+    catTwo.classList.remove("hug");
+  }, 1300);
+}
+
+function createHearts() {
+
+  const scene = document.querySelector(".scene");
+
+  const heartEmojis = ["💗", "💕", "♡", "💖", "♥"];
+
+  for(let i = 0; i < 7; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+
+    heart.innerText =
+      heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+    heart.style.left = (35 + Math.random() * 30) + "%";
+    heart.style.top = (40 + Math.random() * 30) + "%";
+
+    heart.style.animationDelay = (Math.random() * .4) + "s";
+
+    scene.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1800);
+  }
+}
+
+// FALLING FLOWERS
+function fallingFlower() {
+
+  const scene = document.querySelector(".scene");
+
+  const flower = document.createElement("span");
+
+  flower.innerText = ["🌸", "🌷", "✿"][
+    Math.floor(Math.random() * 3)
+  ];
+
+  flower.style.position = "absolute";
+  flower.style.top = "-30px";
+  flower.style.left = Math.random() * 90 + "%";
+  flower.style.fontSize = "18px";
+  flower.style.zIndex = "8";
+  flower.style.pointerEvents = "none";
+  flower.style.transition = "transform 5s linear, opacity 5s";
+
+  scene.appendChild(flower);
+
+  requestAnimationFrame(() => {
+    flower.style.transform = "translateY(340px) rotate(300deg)";
+    flower.style.opacity = "0";
+  });
+
+  setTimeout(() => flower.remove(), 5100);
+}
+
+setInterval(fallingFlower, 1800);
+</script>
+
+</body>
+</html>
